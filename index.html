@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Thiệp 20/11 – Kính gửi Thầy Lục Quang Trung</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {min-height:100vh; background:linear-gradient(135deg,#ffe6f2,#e6f7ff);
+      font-family:"Segoe UI",sans-serif; display:flex; justify-content:center;
+      align-items:flex-start; padding:18px; overflow-x:hidden; overflow-y:auto;}
+    .card {width:100%; max-width:480px; background:#ffffffcc; border-radius:16px;
+      padding:20px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.12);
+      backdrop-filter:blur(6px); margin-bottom:50px;}
+    .title {font-size:1.4rem; font-weight:bold; color:#d6336c; margin-bottom:6px;}
+    .subtitle {font-size:1rem; margin-bottom:12px; color:#444;}
+    .photo {width:180px; height:240px; margin:0 auto 12px; border-radius:14px;
+      overflow:hidden; border:4px solid #ffd6e7; box-shadow:0 6px 16px rgba(0,0,0,0.15);}
+    .photo img {width:100%; height:100%; object-fit:cover;}
+    .message {text-align:left; background:#fff8fa; padding:14px; border-radius:12px;
+      border-left:4px solid #ff66a3; margin-top:14px; line-height:1.5; font-size:0.95rem;}
+    .audio-btn {display:inline-block; margin-top:4px; padding:10px 20px; background:#ff66a3;
+      color:white; font-weight:bold; border-radius:999px; cursor:pointer; border:none;}
+    .audio-status {margin-top:4px; font-size:0.85rem; color:#555;}
+    .petal {position:fixed; top:-10vh; width:14px; height:18px;
+      background:radial-gradient(circle at 30% 30%,#ffe6f2,#ff99c8 40%,#ff4d94 100%);
+      border-radius:60% 40% 70% 30%; opacity:0.8; pointer-events:none; z-index:9999;
+      animation:fall linear infinite;}
+    @keyframes fall {0%{transform:translateY(-10vh) rotate(0deg); opacity:0;}
+      15%{opacity:0.9;} 100%{transform:translateY(110vh) rotate(360deg); opacity:0;}}
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1 class="title">Chúc mừng Ngày Nhà giáo Việt Nam 20/11</h1>
+  <p class="subtitle">Kính gửi Thầy Lục Quang Trung!</p>
+  <div class="photo"><img src="thay.jpg" alt="Ảnh Thầy Lục Quang Trung"></div>
+  <button class="audio-btn" id="audioToggle">🎵 Ấn để nghe bài hát tặng Thầy</button>
+  <div class="audio-status" id="audioStatus">(Nếu nhạc chưa phát, vui lòng ấn lại.)</div>
+  <audio id="bgMusic" src="nhac.mp3" preload="auto" loop></audio>
+  <div class="message">
+    <p><strong>Kính gửi Thầy Lục Quang Trung!</strong></p>
+    <p>Nhân dịp kỷ niệm ngày Nhà giáo Việt Nam 20/11, tập thể lớp 7A – Trường THCS số 2 Phố Lu xin gửi đến Thầy những lời chúc tốt đẹp nhất.</p>
+    <p>Chúng em rất vui và vinh dự khi được đón Thầy đến tham dự ngày hội tiếng Anh của nhà trường. Sự hiện diện và những chia sẻ đầy tâm huyết của Thầy đã giúp chúng em thêm tự tin, yêu thích và cố gắng hơn nữa trong học tập.</p>
+    <p>Chúc Thầy luôn mạnh khỏe, hạnh phúc và tiếp tục gặt hái thật nhiều thành công trong sự nghiệp giáo dục. Chúng em xin gửi tới Thầy lòng biết ơn và sự kính trọng sâu sắc!</p>
+    <p style="margin-top:10px; font-style:italic; text-align:right;">
+      Trân trọng!<br>Tập thể lớp 7A – Trường THCS số 2 Phố Lu
+    </p>
+  </div>
+</div>
+<script>
+  const audio=document.getElementById("bgMusic");
+  const btn=document.getElementById("audioToggle");
+  const status=document.getElementById("audioStatus");
+  let playing=false;
+  btn.addEventListener("click",async()=>{
+    try{
+      if(!playing){await audio.play(); playing=true;
+        btn.textContent="⏸ Tạm dừng nhạc"; status.textContent="Nhạc đang phát...";}
+      else{audio.pause(); playing=false;
+        btn.textContent="🎵 Ấn để nghe bài hát tặng Thầy"; status.textContent="(Nhạc đã tạm dừng)";}
+    }catch(e){status.textContent="Vui lòng ấn lại 1–2 lần để phát nhạc.";}
+  });
+  function createPetal(){
+    const p=document.createElement("div");
+    p.className="petal";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=10+Math.random()*10+"s";
+    p.style.animationDelay=Math.random()*10+"s";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),20000);
+  }
+  setInterval(createPetal,600);
+</script>
+</body>
+</html>
